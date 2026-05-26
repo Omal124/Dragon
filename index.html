@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🐉 Dragon China</title>
+
+<style>
+
+/* =========================
+   ESTILO GENERAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#080808;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* FONDO */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at top left, rgba(255,0,0,0.2), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(255,215,0,0.1), transparent 30%);
+    z-index:-1;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    width:100%;
+    padding:20px 50px;
+    background:rgba(0,0,0,0.85);
+    backdrop-filter:blur(10px);
+    position:fixed;
+    top:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:2px solid red;
+    z-index:1000;
+}
+
+/* LOGO */
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo img{
+    width:90px;
+    animation:dragon 3s infinite alternate;
+}
+
+@keyframes dragon{
+
+    from{
+        transform:rotate(-5deg);
+    }
+
+    to{
+        transform:rotate(5deg);
+    }
+
+}
+
+.logo h1{
+    color:gold;
+    font-size:45px;
+    text-shadow:0 0 20px red;
+}
+
+/* =========================
+   MENU
+========================= */
+
+nav{
+    display:flex;
+    gap:20px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    background:#111;
+    padding:12px 25px;
+    border-radius:12px;
+    border:1px solid red;
+    transition:0.3s;
+    font-size:18px;
+}
+
+nav a:hover{
+    background:red;
+    color:white;
+    transform:scale(1.05);
+    box-shadow:0 0 20px red;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content{
+    max-width:850px;
+    animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.hero h2{
+    font-size:90px;
+    color:gold;
+    margin-bottom:20px;
+    text-shadow:0 0 30px red;
+}
+
+.hero p{
+    font-size:25px;
+    line-height:1.6;
+    margin-bottom:40px;
+}
+
+/* BOTON */
+
+.btn{
+    background:red;
+    color:white;
+    border:none;
+    padding:18px 45px;
+    border-radius:15px;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+    box-shadow:0 0 20px red;
+}
+
+.btn:hover{
+    background:gold;
+    color:black;
+    transform:scale(1.1);
+    box-shadow:0 0 25px gold;
+}
+
+/* =========================
+   PRODUCTOS
+========================= */
+
+.productos{
+    padding:120px 50px;
+}
+
+.section-title{
+    text-align:center;
+    color:gold;
+    font-size:60px;
+    margin-bottom:60px;
+    text-shadow:0 0 20px red;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:40px;
+}
+
+/* CARD */
+
+.card{
+    background:#151515;
+    border-radius:25px;
+    overflow:hidden;
+    border:2px solid rgba(255,0,0,0.3);
+    transition:0.4s;
+    box-shadow:0 0 20px rgba(255,0,0,0.2);
+}
+
+.card:hover{
+    transform:translateY(-15px);
+    box-shadow:0 0 40px red;
+}
+
+.card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:25px;
+}
+
+.card h3{
+    color:gold;
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#ccc;
+    line-height:1.5;
+    margin-bottom:15px;
+}
+
+.price{
+    color:#ff4444;
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+/* =========================
+   CONTACTO
+========================= */
+
+.contacto{
+    padding:120px 40px;
+    text-align:center;
+    background:#111;
+}
+
+.contacto h2{
+    color:gold;
+    font-size:55px;
+    margin-bottom:30px;
+}
+
+.contacto p{
+    font-size:22px;
+    margin:15px 0;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:#050505;
+    padding:40px;
+    text-align:center;
+    border-top:2px solid red;
+}
+
+footer h3{
+    color:gold;
+    margin-bottom:10px;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-box{
+    background:#111;
+    width:350px;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    border:2px solid gold;
+    box-shadow:0 0 30px red;
+}
+
+.close{
+    float:right;
+    font-size:30px;
+    cursor:pointer;
+    color:red;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+    }
+
+    .hero h2{
+        font-size:55px;
+    }
+
+    .hero p{
+        font-size:20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+<div class="logo">
+
+<img src="https://cdn-icons-png.flaticon.com/512/616/616490.png">
+
+<h1>Dragon China</h1>
+
+</div>
+
+<!-- MENU NUEVO -->
+
+<nav>
+
+<a href="#menu">
+🛒 Comprar
+</a>
+
+<a href="#contacto">
+📞 Contacto
+</a>
+
+</nav>
+
+</header>
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="inicio">
+
+<div class="hero-content">
+
+<h2>🐉 Dragon China</h2>
+
+<p>
+Disfruta la mejor comida china premium
+con sabores orientales auténticos.
+</p>
+
+<button class="btn" onclick="bienvenida()">
+🍜 Ordenar Ahora
+</button>
+
+</div>
+
+</section>
+
+<!-- =========================
+     PRODUCTOS
+========================= -->
+
+<section class="productos" id="menu">
+
+<h2 class="section-title">
+🔥 Comprar Comida China
+</h2>
+
+<div class="grid">
+
+<!-- CARD 1 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>Chow Mein</h3>
+
+<p>
+Fideos chinos premium con vegetales frescos.
+</p>
+
+<div class="price">
+$150 MXN
+</div>
+
+<button class="btn comprar">
+Comprar
+</button>
+
+</div>
+
+</div>
+
+<!-- CARD 2 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>Pollo Agridulce</h3>
+
+<p>
+Pollo crujiente con salsa oriental premium.
+</p>
+
+<div class="price">
+$180 MXN
+</div>
+
+<button class="btn comprar">
+Comprar
+</button>
+
+</div>
+
+</div>
+
+<!-- CARD 3 -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>Arroz Frito</h3>
+
+<p>
+Arroz chino especial Dragon China.
+</p>
+
+<div class="price">
+$120 MXN
+</div>
+
+<button class="btn comprar">
+Comprar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================
+     CONTACTO
+========================= -->
+
+<section class="contacto" id="contacto">
+
+<h2>
+📞 Contacto
+</h2>
+
+<p>
+📍 Oaxaca, México
+</p>
+
+<p>
+📱 +52 953 000 0000
+</p>
+
+<p>
+✉️ dragonchina@gmail.com
+</p>
+
+</section>
+
+<!-- =========================
+     MODAL
+========================= -->
+
+<div class="modal" id="modal">
+
+<div class="modal-box">
+
+<span class="close" id="close">
+&times;
+</span>
+
+<h2>
+✅ Compra Exitosa
+</h2>
+
+<p>
+Gracias por comprar en Dragon China 🐉
+</p>
+
+</div>
+
+</div>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+<h3>
+🐉 Dragon China © 2026
+</h3>
+
+<p>
+Restaurante chino premium
+</p>
+
+</footer>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+// BIENVENIDA
+
+function bienvenida(){
+
+    alert("🐉 Bienvenido a Dragon China 🍜");
+
+}
+
+// MODAL
+
+const botones = document.querySelectorAll(".comprar");
+
+const modal = document.getElementById("modal");
+
+const close = document.getElementById("close");
+
+// ABRIR MODAL
+
+botones.forEach((btn)=>{
+
+    btn.addEventListener("click", ()=>{
+
+        modal.style.display = "flex";
+
+    });
+
+});
+
+// CERRAR MODAL
+
+close.addEventListener("click", ()=>{
+
+    modal.style.display = "none";
+
+});
+
+// CLICK AFUERA
+
+window.addEventListener("click", (e)=>{
+
+    if(e.target == modal){
+
+        modal.style.display = "none";
+
+    }
+
+});
+
+// EFECTO TITULO
+
+const titulo = document.querySelector(".hero h2");
+
+setInterval(()=>{
+
+    titulo.style.textShadow =
+    "0 0 30px red, 0 0 50px gold";
+
+    setTimeout(()=>{
+
+        titulo.style.textShadow =
+        "0 0 20px red";
+
+    },500);
+
+},1500);
+
+</script>
+
+</body>
+</html>
